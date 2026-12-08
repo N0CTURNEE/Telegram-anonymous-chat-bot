@@ -1,102 +1,117 @@
 # 🤖 Telegram Anonymous Chat Bot
 
-<p align="center">
-  <strong>A feature-rich anonymous messaging and stranger matching bot for Telegram.</strong>
-  <br/>
-  Built with Python, Telethon, and SQLAlchemy.
-</p>
+<div align="center">
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Telethon-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" />
-  <img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-</p>
+**Discover people. Start conversations. Stay anonymous.**
+
+A Python-powered Telegram bot for anonymous messaging, user discovery, and connecting with new people.
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Telethon](https://img.shields.io/badge/Telethon-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+
+</div>
 
 ---
 
-## 📖 Overview
+## 📌 Overview
 
-**Telegram Anonymous Chat Bot** is a Python-based Telegram bot designed to connect people through anonymous conversations and personalized matching.
+**Telegram Anonymous Chat Bot** is an interactive Telegram bot developed with Python and Telethon, designed to help users discover new people and communicate anonymously.
 
-Users can create anonymous profiles, discover new people, start random conversations, send anonymous messages, and connect with others based on their preferences — all through an interactive Telegram interface.
+The bot provides an integrated environment for creating user profiles, finding conversation partners, exchanging anonymous messages, sending direct messages, and managing user interactions.
 
-The project uses **Telethon** for Telegram communication and **SQLAlchemy ORM** with the Repository Pattern for database operations.
+It uses SQLAlchemy ORM for database operations and follows a repository-based architecture to organize data access.
 
 ## ✨ Features
 
-### 🔐 User Registration & Profiles
-- Mandatory Telegram channel membership verification.
-- Create personalized profiles.
-- Add name, gender, age, province, city, and bio.
-- Upload an optional profile picture.
-- Edit profile information.
-- View profile details and received likes.
+### 👤 User Profiles
+- Create and manage personal profiles.
+- Add first name, last name, gender, age, province, and city.
+- Write and update profile biographies.
+- Upload profile pictures.
+- View personal and other users' profiles.
+- Display profile likes and user activity information.
+- Edit profile details.
 - Delete user accounts.
 
 ### 💬 Anonymous Messaging
-- Send anonymous messages to other users.
 - Generate a personal anonymous messaging link.
-- Share personal links on social media.
-- Receive and read incoming anonymous messages.
+- Receive anonymous messages from other Telegram users.
+- Send anonymous messages without directly revealing the sender's identity through the bot.
+- Read incoming messages.
 - Reply to anonymous messages.
-- Block and unblock users.
+- Share personal links on social media.
 
-### 🔎 Stranger Matching System
-
-Discover new people through different matching options:
-
-- 🎲 Random user matching.
-- 👦 Search for male users.
-- 👧 Search for female users.
-- 🎯 Filtered user matching.
-- Age-based search.
-- Province and city-based search.
+### 🔎 User Discovery & Matching
+- Find random users.
+- Search for users by gender.
+- Filter users by age.
+- Search based on province and city.
+- Discover profiles matching selected preferences.
 - View matched users' profiles.
-- Like other users' profiles.
 
-### 💌 Connect to Your Crush
+### 🤝 Social Interaction
+- Send chat requests to other users.
+- Accept and manage chat requests.
+- Start direct conversations.
+- Send direct messages.
+- Like user profiles.
+- Block and unblock users.
+- View user activity information.
 
-A dedicated anonymous messaging feature that allows users to contact someone they are interested in.
-
-Users can:
-- Enter the target person's Telegram username.
-- Forward a message from the target person.
+### 💌 Anonymous Contact
+- Connect with a target user through their Telegram username.
+- Forward a message from a target user to check their membership.
 - Send messages anonymously through the bot.
 
-### 🛡️ Moderation & Administration
-- User reporting system.
-- Report reason selection.
-- Admin moderation tools.
-- User warnings.
-- Temporary user restrictions.
-- Account management.
-- Direct support communication with administrators.
+### 🛡️ Reporting & Moderation
+- Report inappropriate users.
+- Select a reason when submitting a report.
+- Notify administrators about user reports.
+- Track report counts during runtime.
+- Send warnings to reported users.
+- Apply temporary restrictions through moderation controls.
+- Provide administrator support.
 
-### 🧰 Additional Features
+### ⚙️ Bot Interface
 - Interactive Telegram keyboards.
-- Profile management.
-- Chat request handling.
+- Inline callback buttons.
+- Channel membership verification.
+- User guidance and help section.
+- Personal invitation links.
 - Conversation management.
-- Chat termination and confirmation.
-- User blocking controls.
-- Help and support system.
-- Invitation links.
 
 ---
 
-## 🛠️ Tech Stack
+## 🧰 Technology Stack
 
-| Technology | Purpose |
+| Technology | Description |
 |---|---|
-| Python | Main programming language |
-| Telethon | Telegram Bot API interaction |
-| SQLAlchemy ORM | Database management |
-| Repository Pattern | Data access architecture |
-| SQLite / MySQL | Database support |
-| Docker | Containerization and deployment |
-| Docker Compose | Multi-service management |
-| Tor Proxy | Optional proxy connection |
+| Python | Core application language |
+| Telethon | Telegram client and bot communication |
+| SQLAlchemy | ORM and database management |
+| SQLite | Default database configuration |
+| Docker | Containerization support |
+| Docker Compose | Service orchestration configuration |
+| SOCKS5 Proxy | Optional proxy connectivity |
+
+---
+
+## 🏗️ Architecture
+
+The project separates its main responsibilities into dedicated modules:
+
+| Module | Responsibility |
+|---|---|
+| `config.py` | Environment variables, Telegram settings, database configuration |
+| `models.py` | Database models and ORM relationships |
+| `repository.py` | Database access and repository operations |
+| `logger.py` | Application logging |
+| `exceptions.py` | Custom exception definitions |
+| `iran_location.py` | Iranian province and city data |
+| `__main__.py` | Main bot application and event handlers |
 
 ---
 
@@ -115,41 +130,49 @@ Telegram-Anonymous-Chat-Bot/
 │   ├── models.py
 │   └── repository.py
 │
-├── storage/
+├── check_users.py
+├── cleanup.py
 ├── Dockerfile
 ├── docker-compose.yaml
 ├── requirements.txt
-├── .env
-├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
 ---
 
-## ⚙️ Installation & Configuration
+## 🚀 Getting Started
 
-### 1. Prerequisites
+### Prerequisites
 
-Make sure you have installed:
+Before running the project, make sure you have:
 
 - Python 3.8 or newer.
 - Git.
 - A Telegram account.
+- A Telegram bot token.
+- Telegram API credentials.
 
-### 2. Create a Telegram Bot
+### 1. Create a Telegram Bot
 
-1. Open [@BotFather](https://t.me/BotFather).
-2. Create a new bot using `/newbot`.
-3. Copy your bot token.
+Open [@BotFather](https://t.me/BotFather) and create a new bot using:
 
-Next, obtain your Telegram API credentials from:
+```text
+/newbot
+```
+
+Copy the generated bot token.
+
+### 2. Get Telegram API Credentials
+
+Visit:
 
 [https://my.telegram.org](https://my.telegram.org)
 
-You will need:
-- API ID
-- API Hash
+Obtain your:
+
+- `API_ID`
+- `API_HASH`
 
 ### 3. Clone the Repository
 
@@ -159,46 +182,46 @@ git clone https://github.com/YOUR_USERNAME/Telegram-Anonymous-Chat-Bot.git
 cd Telegram-Anonymous-Chat-Bot
 ```
 
+Replace `YOUR_USERNAME` with your GitHub username.
+
 ### 4. Create a Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-Activate it:
 
 **Windows:**
 
 ```bash
+python -m venv venv
 venv\Scripts\activate
 ```
 
 **Linux / macOS:**
 
 ```bash
+python3 -m venv venv
 source venv/bin/activate
 ```
 
 ### 5. Install Dependencies
 
 ```bash
+python -m pip install --upgrade pip
+
 pip install -r requirements.txt
 ```
 
 ### 6. Configure Environment Variables
 
-Create a `.env` file in the project root directory:
+Create a `.env` file in the project root:
 
 ```env
 # Telegram Configuration
 BOT_TOKEN=your_bot_token
-YOUR_BOT_USERNAME=@your_bot_username
+YOUR_BOT_USERNAME=your_bot_username
 API_ID=your_api_id
 API_KEY=your_api_hash
 
-# Proxy Configuration (Optional)
+# Optional Proxy Configuration
 PROXY_PROTOCOL=socks5
-PROXY_HOST=localhost
+PROXY_HOST=
 PROXY_PORT=9050
 
 # Database Configuration
@@ -206,47 +229,50 @@ SQL_TYPE=sqlite
 SQL_DATABASE=anonbotdb.sqlite3
 ```
 
-Replace the example values with your actual Telegram credentials.
+Replace the example values with your actual credentials.
 
-**Important:** Never commit your `.env` file or expose your Telegram credentials publicly.
+**Important:** Never upload your `.env` file, Telegram session files, or private credentials to GitHub.
 
 ### 7. Run the Bot
+
+From the project root directory, execute:
 
 ```bash
 python -m telegram_anonymous_bot
 ```
 
-Your bot should now connect to Telegram and initialize its database.
+The application will connect to Telegram and initialize its database connection.
 
 ---
 
-## 🐳 Docker Deployment
+## 🐳 Docker Support
 
-The project also includes Docker and Docker Compose configuration for containerized deployment.
+The repository includes Docker configuration files:
 
-Start the services with:
+- `Dockerfile`
+- `docker-compose.yaml`
 
-```bash
-docker-compose up -d
-```
+Before deployment, review the Docker Compose services and environment variables to ensure they match your database configuration.
 
-Stop the services:
-
-```bash
-docker-compose down
-```
-
-The Docker Compose configuration includes services for the bot, database infrastructure, proxy, and database administration.
+The Docker configuration may require adjustments before it can run successfully.
 
 ---
 
-## 🔒 Security Notes
+## 🔐 Security Considerations
 
-- Keep your Telegram Bot Token private.
-- Never upload API credentials or database passwords.
-- Keep environment files out of version control.
-- Protect user data and database backups.
-- Configure administrator access carefully.
+Security is important for any application handling user conversations and personal information.
+
+Recommended precautions:
+
+- Keep Telegram bot tokens and API credentials private.
+- Never commit `.env` files.
+- Exclude database files, session files, logs, and user-uploaded media from version control.
+- Protect database credentials.
+- Review administrator IDs before deployment.
+- Use appropriate access controls for stored user information.
+- Review data retention and privacy requirements before operating a public instance.
+
+**Deployment note:** Some moderation state, including report counters and temporary restrictions, is maintained in application memory in the current implementation. Such state does not automatically persist across process restarts.
 
 ---
 
@@ -254,12 +280,14 @@ The Docker Compose configuration includes services for the bot, database infrast
 
 This project is licensed under the **MIT License**.
 
-See the [LICENSE](LICENSE) file for more information.
+See the [LICENSE](LICENSE) file for details.
 
 ---
 
-<p align="center">
-  <strong>Built with Python ❤️</strong>
-  <br/>
-  <sub>Connecting people anonymously, one conversation at a time.</sub>
-</p>
+<div align="center">
+
+**Built with Python ❤️**
+
+*Discover new connections through anonymous conversations.*
+
+</div>
