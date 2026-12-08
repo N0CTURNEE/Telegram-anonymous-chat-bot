@@ -4,25 +4,25 @@ from typing import List
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 
-# بارگذاری متغیرهای محیطی از فایل .env
+                                      
 load_dotenv()
 
-# مسیرها
+        
 PATH_ROOT = Path(__file__).resolve().parent.parent
 PATH_SESSION = PATH_ROOT / 'sessions'
 PATH_STORAGE = PATH_ROOT / 'storage'
 
-# ساخت دایرکتوری‌ها در صورت نبود
+                                
 PATH_SESSION.mkdir(parents=True, exist_ok=True)
 PATH_STORAGE.mkdir(parents=True, exist_ok=True)
 
-# تنظیمات تلگرام
+                
 BOT_TOKEN = os.getenv('BOT_TOKEN')
 YOUR_BOT_USERNAME = os.getenv('YOUR_BOT_USERNAME')
 API_ID = int(os.getenv('API_ID'))
 API_KEY = os.getenv('API_KEY')
 
-# تنظیمات پروکسی
+                
 try:
     proxy_host = os.getenv('PROXY_HOST')
     proxy_port = int(os.getenv('PROXY_PORT', 9050))
@@ -37,7 +37,7 @@ except Exception:
 
 print('PROXY is', PROXY)
 
-# تنظیمات پایگاه‌داده
+                     
 SQL_TYPE = os.getenv('SQL_TYPE', 'sqlite')
 SQL_DATABASE = os.getenv('SQL_DATABASE', 'anonbotdb.sqlite3')
 
@@ -51,7 +51,7 @@ else:
 
     SQLALCHEMY_DATABASE_URL = f"{SQL_TYPE}://{SQL_USER}:{SQL_PASSWORD}@{SQL_HOST}:{SQL_PORT}/{SQL_DATABASE}"
 
-# ساخت Engine
+             
 engine = create_engine(SQLALCHEMY_DATABASE_URL, echo=True)
 
 class COMMANDS:
@@ -62,13 +62,13 @@ class COMMANDS:
     LINK = '/link'
     CANCEL_CONNECT = 'انصراف'
     GET_UNSEEN_MESSAGES = '/newmsg'
-    PROFILE = 'پروفایل'  # ← این رو اضافه کن
+    PROFILE = 'پروفایل'                     
 
     @classmethod
     def command_list(cls) -> List[str]:
         return [getattr(cls, attr) for attr in dir(cls) if not attr.startswith("__") and not callable(getattr(cls, attr))]
 
-# پیام‌های ثابت ربات
+                    
 class MESSAGES:
     AFTER_START_COMMAND = """حله!
 

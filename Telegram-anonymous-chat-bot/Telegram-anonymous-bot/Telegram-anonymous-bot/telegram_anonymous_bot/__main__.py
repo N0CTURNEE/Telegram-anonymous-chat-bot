@@ -31,7 +31,7 @@ import os
 
 
 banned_users = {}      
-# ✅ فیلتر بن
+            
 async def ban_filter(event):
     user_id = getattr(event, 'sender_id', None)
     if not user_id:
@@ -163,9 +163,9 @@ async def show_profile(event):
         await event.respond(profile_text, parse_mode='html', buttons=buttons)
 
 
-############################################### 
-###############################################
-#کلاینت دیلیت اکانت         
+                                                
+                                               
+                            
 
 @client.on(events.CallbackQuery(pattern="confirm_delete_account"))
 async def confirm_delete_account(event):
@@ -187,11 +187,11 @@ async def delete_my_account(event):
         if 'message_repository' in globals():
             message_repository.delete_all_by_user(user_id)
 
-        # پاک کردن روابط لایک، بلاک یا چت در صورت وجود
+                                                      
         if hasattr(user_repository, 'delete_relations'):
             user_repository.delete_relations(user_id)
 
-        # حذف نهایی یوزر
+                        
         success = user_repository.delete_user(user_id)
 
         if success:
@@ -205,9 +205,9 @@ async def delete_my_account(event):
 
 
 
-############################################### 
-###############################################
-###############################################
+                                                
+                                               
+                                               
                         
 
 def get_online_status(user_id: int) -> str:
@@ -234,14 +234,14 @@ def get_online_status(user_id: int) -> str:
         else:
             return "🟢 آنلاین است"
 
-    # تابع کمکی برای تبدیل اختلاف به رشته فارسی
+                                               
     def format_time_difference(diff):
         seconds = int(diff.total_seconds())
         intervals = (
-            ('سال', 31536000),   # 365*24*60*60
-            ('ماه', 2592000),    # 30*24*60*60
-            ('روز', 86400),      # 24*60*60
-            ('ساعت', 3600),      # 60*60
+            ('سال', 31536000),                 
+            ('ماه', 2592000),                 
+            ('روز', 86400),                
+            ('ساعت', 3600),             
             ('دقیقه', 60),
             ('ثانیه', 1),
         )
@@ -266,10 +266,10 @@ def get_online_status(user_id: int) -> str:
         return "🕒 چند لحظه پیش آنلاین بود"
 
 
-###############################################
-###############################################
-###############################################
-#کلاینت پروفایل کاربر و نمایش ان 
+                                               
+                                               
+                                               
+                                 
 
 @client.on(events.NewMessage(pattern=r'/user_(\d{4})'))
 async def show_user_by_id(event):
@@ -285,7 +285,7 @@ async def show_user_by_id(event):
 
     full_name = f"{target_user.first_name} {target_user.last_name or ''}".strip()
 
-    # گرفتن وضعیت آنلاین و چت
+                             
     online_status = get_online_status(target_user.id)
 
     profile_text = f"""
@@ -306,7 +306,7 @@ async def show_user_by_id(event):
 """.strip()
 
 
-    # 🎯 دکمه‌ها
+               
     buttons = []
 
     if target_user.id != sender_id:
@@ -331,13 +331,13 @@ async def show_user_by_id(event):
         else:
             block_button = Button.inline("🚫 بلاک کاربر", data=f"block_{target_user.id}")
 
-        # دکمه گزارش کاربر
+                          
         report_button = Button.inline("🚨 گزارش کاربر", data=f"report_{target_user.id}")
 
         buttons.append([block_button, report_button])
 
 
-    # ارسال پروفایل
+                   
     if target_user.profile_photo and os.path.exists(target_user.profile_photo):
         await client.send_file(
             event.chat_id,
@@ -349,19 +349,19 @@ async def show_user_by_id(event):
     else:
         await event.respond(profile_text, parse_mode='html', buttons=buttons if buttons else None)
 
-#.....................................................................................................
-#.....................................................................................................
-#.....................................................................................................
-#.....................................................................................................
+                                                                                                      
+                                                                                                      
+                                                                                                      
+                                                                                                      
 
 
 user_report_states = {} 
 report_counts = {}       
 report_cooldowns = {}   
 
-ADMINS = [7714158942]  # آیدی عددی ادمین‌ها این  آیدی پیش فرضه
+ADMINS = [7714158942]                                         
 
-# لیست دلایل گزارش
+                  
 REPORT_REASONS = [
     "ارسال پیام‌های توهین‌آمیز / فحاشی",
     "ارسال پیام‌های نامناسب جنسی یا مستهجن",
@@ -377,7 +377,7 @@ REPORT_REASONS = [
 
 
 
-# شروع گزارش و کلاینت گزارش 
+                            
 @client.on(events.CallbackQuery(pattern=r"report_(\d+)"))
 async def handle_report_callback(event):
     reported_id = int(event.pattern_match.group(1))
@@ -397,7 +397,7 @@ async def handle_report_callback(event):
     buttons = [[Button.inline(f"{i+1}. {reason}", data=f"report_reason_{i}")] for i, reason in enumerate(REPORT_REASONS)]
     await event.respond("📋 لطفاً دلیل گزارش این کاربر را انتخاب کنید:", buttons=buttons)
 
-# دریافت دلیل و ارسال به ادمین
+                              
 @client.on(events.CallbackQuery(pattern=r"report_reason_(\d+)"))
 async def handle_report_reason(event):
     reason_index = int(event.pattern_match.group(1))
@@ -411,7 +411,7 @@ async def handle_report_reason(event):
     reason_text = REPORT_REASONS[reason_index]
 
     cooldown_key = f"{reporter_id}:{reported_id}"
-    report_cooldowns[cooldown_key] = time.time() + 2 * 86400  # 2 روز
+    report_cooldowns[cooldown_key] = time.time() + 2 * 86400         
 
     report_counts[reported_id] = report_counts.get(reported_id, 0) + 1
     count = report_counts[reported_id]
@@ -444,7 +444,7 @@ async def handle_report_reason(event):
 
     await event.respond("✅ گزارش شما ثبت شد و به ادمین ارسال شد.\nتا ۲ روز دیگر نمی‌توانید دوباره همین کاربر را گزارش دهید.")
 
-# اکشن‌های ادمین
+                
 @client.on(events.CallbackQuery(pattern=r"warn_(\d+)"))
 async def warn_user(event):
     user_id = int(event.pattern_match.group(1))
@@ -473,7 +473,7 @@ async def warn_delete(event):
 @client.on(events.CallbackQuery(pattern=r"delete_account_(\d+)"))
 async def delete_account(event):
     user_id = int(event.pattern_match.group(1))
-    user_repository.delete_user(user_id)  # حذف از دیتابیس
+    user_repository.delete_user(user_id)                  
     try:
         await client.send_message(user_id, "❌ اکانت شما به دلیل گزارش‌های متعدد حذف شد.")
     except: pass
@@ -515,10 +515,10 @@ async def admin_view(event):
 
 
 
-#.....................................................................................................
-#.....................................................................................................
-#.....................................................................................................
-#.....................................................................................................                   
+                                                                                                      
+                                                                                                      
+                                                                                                      
+                                                                                                                         
 @client.on(events.CallbackQuery(pattern=r'chat_req_(\d+)'))
 async def chat_request_handler(event):
     from_user = await event.get_sender()
@@ -526,7 +526,7 @@ async def chat_request_handler(event):
 
     session = session_factory()
 
-    # بررسی بلاک بودن
+                     
     blocked = session.query(UserBlock).filter_by(blocker_id=to_user_id, blocked_id=from_user.id).first()
     if blocked:
         await event.answer("❌ شما توسط این کاربر بلاک شده‌اید و نمی‌توانید درخواست چت ارسال کنید.", alert=True)
@@ -535,20 +535,20 @@ async def chat_request_handler(event):
     session.close()
 
  
-    # بررسی اینکه کاربر مقابل در حال چت نیست
+                                            
     active_chat = session.query(ActiveChat).filter(
         ((ActiveChat.user1_id == to_user_id) | (ActiveChat.user2_id == to_user_id))
     ).first()
 
     if active_chat:
-        await event.answer(  # <-- اینجا
+        await event.answer(             
             "⚠️ کاربر مورد نظر در حال چت است. می‌توانید به صورت دایرکت پیام ارسال کنید.",
             alert=True
         )
         session.close()
         return
 
-    # بررسی داشتن پروفایل
+                         
     sender_user = user_repository.get_user_with_id(from_user.id)
     if not sender_user or not all([sender_user.first_name, sender_user.province, sender_user.city, sender_user.age]):
         await event.respond(
@@ -558,7 +558,7 @@ async def chat_request_handler(event):
         session.close()
         return
 
-    # ذخیره درخواست در دیتابیس
+                              
     chat_request = ChatRequest(from_user_id=from_user.id, to_user_id=to_user_id)
     session.add(chat_request)
     session.commit()
@@ -567,7 +567,7 @@ async def chat_request_handler(event):
     await event.respond(f"📨 درخواست چت شما برای کاربر /user_{str(to_user_id)[-4:]} ارسال شد...\n"
                         "⏳ منتظر بمانید. اگر تا ۳ دقیقه تأیید نشد، درخواست شما لغو می‌شود.")
 
-    # ارسال درخواست به کاربر مقابل
+                                  
     await client.send_message(
         to_user_id,
         f"📩 کاربر /user_{str(from_user.id)[-4:]} درخواست چت با شما دارد.",
@@ -579,7 +579,7 @@ async def chat_request_handler(event):
         ]
     )
 
-    # تایمر 3 دقیقه‌ای برای لغو اتوماتیک اگر جواب نداد
+                                                      
     async def auto_cancel():
         await asyncio.sleep(180)
         session = session_factory()
@@ -610,7 +610,7 @@ def create_active_chat(session, user_a_id, user_b_id):
 
 
 
-# قبول کردن چت
+              
 def main_menu_buttons():
     return [
         [Button.text("🤔 راهنما", resize=True), Button.text("👤 پروفایل من", resize=True)],
@@ -618,7 +618,7 @@ def main_menu_buttons():
     ]
 
 def active_chat_buttons():
-    # این بوت کیبورد پایین پیامه برای دکمه پایان چت
+                                                   
     return [
         [Button.text("❌ پایان چت", resize=True)]
     ]
@@ -639,10 +639,10 @@ async def accept_chat(event):
         req.accepted = True
         session.commit()
 
-        # ساخت چت فعال
+                      
         create_active_chat(session, from_user_id, to_user_id)
 
-        # دکمه‌های پایان چت
+                           
         chat_buttons = [
             [Button.text("❌ پایان چت", resize=True)]
         ]
@@ -661,7 +661,7 @@ async def accept_chat(event):
         )
 
 
-# رد کردن چت
+            
 @client.on(events.CallbackQuery(pattern=r'decline_chat_(\d+)'))
 async def decline_chat(event):
     from_user_id = int(event.pattern_match.group(1))
@@ -682,7 +682,7 @@ async def decline_chat(event):
 
         
 
-# هندل پیام ورودی
+                 
 
 import logging
 
@@ -691,15 +691,15 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s:%(mess
 
 @client.on(events.CallbackQuery(pattern=r'accept_chat_(\d+)'))
 async def accept_chat(event):
-    from_user_id = int(event.pattern_match.group(1))  # درخواست دهنده
-    to_user_id = event.sender_id  # کسی که قبول کرده
+    from_user_id = int(event.pattern_match.group(1))                 
+    to_user_id = event.sender_id                    
 
     session = session_factory()
 
-    # مرتب کردن user1 و user2 برای جلوگیری از رکوردهای تکراری
+                                                             
     user1, user2 = sorted([from_user_id, to_user_id])
 
-    # بررسی وجود چت فعال قبلی
+                             
     existing_chat = session.query(ActiveChat).filter_by(user1_id=user1, user2_id=user2).first()
     if existing_chat:
         logger.info(f"Chat between {user1} and {user2} already active.")
@@ -720,7 +720,7 @@ async def accept_chat(event):
     req.accepted = True
     session.commit()
 
-    # افزودن چت فعال جدید
+                         
     active_chat = ActiveChat(user1_id=user1, user2_id=user2)
     session.add(active_chat)
     session.commit()
@@ -747,7 +747,7 @@ async def handle_incoming(event):
     
 
 
-    # ✅ جلوگیری از تداخل با حالت دایرکت
+                                       
     if sender_id in direct_state:
         return
 
@@ -758,7 +758,7 @@ async def handle_incoming(event):
     if event.text and any(event.text.startswith(t) for t in blocked_texts):
         return
 
-    # پیدا کردن همه چت‌های فعال برای فرستنده
+                                            
     active_chats = session.query(ActiveChat).filter(
         ((ActiveChat.user1_id == sender_id) | (ActiveChat.user2_id == sender_id))
     ).all()
@@ -789,7 +789,7 @@ async def handle_incoming(event):
 
 
 
-# هندل کردن کلیک روی دکمه پایان چت (بوت کیبورد)
+                                               
 @client.on(events.NewMessage(pattern="❌ پایان چت"))
 async def ask_end_chat_confirmation(event):
     await event.respond(
@@ -801,7 +801,7 @@ async def ask_end_chat_confirmation(event):
     )
 
 
-# تایید قطع چت
+              
 @client.on(events.CallbackQuery(pattern="confirm_end_chat"))
 async def confirm_end_chat(event):
     user_id = event.sender_id
@@ -815,10 +815,10 @@ async def confirm_end_chat(event):
         await event.respond("❌ چت فعالی پیدا نشد.")
         return
 
-    # پیدا کردن طرف مقابل
+                         
     partner_id = chat.user2_id if chat.user1_id == user_id else chat.user1_id
 
-    # حذف چت
+            
     session.delete(chat)
     session.commit()
 
@@ -831,22 +831,22 @@ async def confirm_end_chat(event):
         [Button.text("📢 لینک معرفی ربات", resize=True)],
     ]
 
-    # پیام‌ها برای هر دو طرف
+                            
     await client.send_message(partner_id, "❌ طرف مقابل چت را قطع کرد. چت پایان یافت.", buttons=main_menu_buttons)
     await event.respond("✅ چت با موفقیت قطع شد. به منوی اصلی بازگشتی.", buttons=main_menu_buttons)
 
 
-# لغو قطع چت
+            
 @client.on(events.CallbackQuery(pattern="cancel_end_chat"))
 async def cancel_end_chat(event):
     await event.respond("🔙 چت ادامه دارد. می‌توانید پیام بفرستید.")
 
 
-###########################################################################
-###########################################################################
-###########################################################################
+                                                                           
+                                                                           
+                                                                           
     
-# ✅ هندلر بلاک کردن کاربر
+                         
 @client.on(events.CallbackQuery(pattern=r'^block_(\d+)$'))
 async def block_user(event):
     target_id = int(event.pattern_match.group(1))
@@ -869,7 +869,7 @@ async def block_user(event):
         session.add(UserBlock(blocker_id=user_id, blocked_id=target_id))
         session.commit()
 
-        await event.answer("🚫 کاربر بلاک شد.", alert=True)  # پیام پنجره‌ای به بلاک کننده
+        await event.answer("🚫 کاربر بلاک شد.", alert=True)                               
 
         await client.send_message(user_id,
             "⛔️ کاربر مورد نظر بلاک شد و دیگر نمی‌تواند به شما پیام دایرکت یا درخواست چت ارسال کند.")
@@ -878,7 +878,7 @@ async def block_user(event):
             f"❌ کاربر /user_{str(sender.id)[-4:]} شما را بلاک کرده و دیگر نمی‌توانید به او پیام دایرکت یا درخواست چت ارسال کنید.",
             parse_mode="html")
 
-        # تغییر دکمه‌ها به آنبلاک
+                                 
         msg = await event.get_message()
         new_buttons = []
         for row in msg.buttons:
@@ -900,7 +900,7 @@ async def block_user(event):
         session.close()
 
 
-# ✅ هندلر آنبلاک کردن کاربر
+                           
 @client.on(events.CallbackQuery(pattern=r'^unblock_(\d+)$'))
 async def unblock_user(event):
     target_id = int(event.pattern_match.group(1))
@@ -932,7 +932,7 @@ async def unblock_user(event):
             f"✅ کاربر /user_{str(sender.id)[-4:]} شما را آنبلاک کرده است.",
             parse_mode="html")
 
-        # تغییر دکمه‌ها به بلاک
+                               
         msg = await event.get_message()
         new_buttons = []
         for row in msg.buttons:
@@ -954,10 +954,10 @@ async def unblock_user(event):
         session.close()
 
 
-###########################################################################
-###########################################################################
-###########################################################################
-#کلاینت کامل دایرکت
+                                                                           
+                                                                           
+                                                                           
+                   
 direct_state = {}
 
 @client.on(events.CallbackQuery(pattern=r"direct_(\d+)"))
@@ -967,35 +967,35 @@ async def start_direct(event):
 
     session = session_factory()
 
-    # بررسی بلاک بودن: آیا کاربر مقابل sender_id رو بلاک کرده؟
+                                                              
     blocked = session.query(UserBlock).filter_by(blocker_id=target_id, blocked_id=sender_id).first()
     if blocked:
         await event.answer("❌ شما توسط این کاربر بلاک شده‌اید و نمی‌توانید پیام دایرکت ارسال کنید.", alert=True)
         session.close()
         return
 
-    # گرفتن اطلاعات کامل فرستنده
+                                
     user = session.query(User).filter_by(id=sender_id).first()
     if not user:
         await event.respond("❌ برای ارسال پیام دایرکت باید ابتدا پروفایل بسازید.")
         session.close()
         return
 
-    # چک کامل بودن پروفایل (مقادیر نباید None یا رشته خالی باشند)
+                                                                 
     required_attrs = ['gender', 'province', 'city', 'age', 'bio']
     if any(not getattr(user, attr, None) or str(getattr(user, attr)).strip() == "" for attr in required_attrs):
         await event.respond("❌ برای ارسال پیام دایرکت باید ابتدا پروفایل خود را کامل کنید.")
         session.close()
         return
 
-    # بررسی اینکه آیا target_id در چت فعالی هست یا نه (در صورت نیاز)
+                                                                    
     active_chat = session.query(ActiveChat).filter(
         (ActiveChat.user1_id == target_id) | (ActiveChat.user2_id == target_id)
     ).first()
 
     session.close()
 
-    # آماده‌سازی حالت دایرکت برای ارسال پیام
+                                            
     direct_state[sender_id] = {
         "stage": "waiting_message",
         "target_id": target_id,
@@ -1121,15 +1121,15 @@ async def handle_direct_buttons(event):
         del direct_state[sender_id]
         await event.respond("❌ ارسال پیام لغو شد.")
 
-########################################################################################
-########################################################################################
-########################################################################################
+                                                                                        
+                                                                                        
+                                                                                        
 
-#کلاینت کامل ویرایش پروفایل 
+                            
 
 edit_state = {}
-province_list = list(IRAN_PROVINCES.keys())  # استان‌ها
-city_map = {}  # نگهداری شهرهای مرتبط با هر کاربر
+province_list = list(IRAN_PROVINCES.keys())            
+city_map = {}                                    
 
 @client.on(events.CallbackQuery(pattern="edit_profile"))
 async def edit_profile_handler(event):
@@ -1154,7 +1154,7 @@ async def edit_age(event):
     user_id = event.sender_id
     edit_state[user_id] = "age_selecting"
 
-    age_list = list(range(16, 100))  # لیست محدودتر برای تست
+    age_list = list(range(16, 100))                         
     buttons = []
     for i in range(0, len(age_list), 4):
         row = [Button.text(str(age)) for age in age_list[i:i + 4]]
@@ -1213,7 +1213,7 @@ async def select_province(event):
         await event.respond("❌ خطا در یافتن پروفایل.")
     session.close()
     del edit_state[user_id]
-    city_map[user_id] = IRAN_PROVINCES[province]  # ذخیره شهرهای استان
+    city_map[user_id] = IRAN_PROVINCES[province]                      
 
 @client.on(events.CallbackQuery(pattern="edit_city"))
 async def edit_city(event):
@@ -1325,7 +1325,7 @@ async def handle_edit_input(event):
     session.close()
     del edit_state[user_id]
 
-    # ارسال پیام موفقیت و بازگشت به منوی اصلی
+                                             
     await reset_btns(event, "✅ تغییرات با موفقیت ذخیره شد.")
 
 
@@ -1351,7 +1351,7 @@ async def handle_photo_upload(event):
     del edit_state[user_id]
     await event.respond("✅ عکس پروفایل شما بروزرسانی شد.")
 
-##
+  
     
 @client.on(events.CallbackQuery(pattern="edit_gender"))
 async def edit_gender(event):
@@ -1370,7 +1370,7 @@ async def handle_gender_change(event):
         await event.respond("❌ ابتدا دکمه تغییر جنسیت را بزنید.")
         return
 
-    # استخراج دقیق gender
+                         
     data = event.data.decode()
     gender_code = data.replace("change_gender_", "")
     gender = "پسر" if gender_code == "boy" else "دختر"
@@ -1392,17 +1392,17 @@ async def handle_gender_change(event):
 
 
 
-########################################################################################
-########################################################################################
-########################################################################################
+                                                                                        
+                                                                                        
+                                                                                        
 
 
-# @client.on(events.NewMessage())
-# async def bad_command(event):
-#     user: telethon.tl.types.User = event.chat
-#     UserRepository().insert(User(user_id=user.id, access_hash=user.access_hash, first_name=user.first_name, last_name=user.last_name, username=user.username, status=User.STATUS.ACTIVE))
-#     if event.message.message not in COMMANDS.command_list() and not str(event.message.message).startswith(COMMANDS.START):
-#         await reset_btns(event, MESSAGES.AFTER_BAD_COMMAND)
+                                 
+                               
+                                               
+                                                                                                                                                                                           
+                                                                                                                            
+                                                             
 
 
 
@@ -1410,7 +1410,7 @@ async def handle_gender_change(event):
 @client.on(events.NewMessage(pattern=COMMANDS.START))
 async def start(event):
     user = await event.get_sender()
-    channel_username = 'zero0channel'  # ای دی کانال بدون @
+    channel_username = 'zero0channel'                      
 
     try:
         
@@ -1433,7 +1433,7 @@ async def start(event):
         await event.respond(f"❗️ خطایی رخ داد:\n`{str(e)}`", parse_mode='md')
         return
 
-    # اگر عضو بود ادامه‌ی پردازش...
+                                   
     UserRepository().insert(User(
         user_id=user.id,
         access_hash=user.access_hash,
@@ -1450,29 +1450,29 @@ async def start(event):
     else:
         await reset_btns(event, MESSAGES.AFTER_START_COMMAND)
 
-#######################################################################################
-#کلاینت چک کردن عضویت
+                                                                                       
+                     
 @client.on(events.CallbackQuery(data=b"check_join"))
 async def handle_check_join(event: CallbackQuery.Event):
     user = await event.get_sender()
-    channel_username = 'zero0channel'  # ای دی کانال بدون @
+    channel_username = 'zero0channel'                      
 
     try:
         await client(GetParticipantRequest(
             channel=channel_username,
             participant=user.id
         ))
-        # ✅ کاربر عضو شده
+                         
         await event.edit("✅ شما با موفقیت عضو شدید!\n\nبرای شروع می‌تونید دوباره روی /start بزنید.")
     except UserNotParticipantError:
-        # ❌ هنوز عضو نشده
+                         
         await event.answer("⛔️ هنوز عضو کانال نیستید!", alert=True)
     except Exception as e:
         await event.answer(f"⚠️ خطا: {str(e)}", alert=True)
 
 
 
-###############################################################################################
+                                                                                               
 
 
 
@@ -1517,7 +1517,7 @@ async def do_connection(event, the_user=None):
             if response.message == COMMANDS.CANCEL_CONNECT:
                 raise CanceledError()
 
-            # پردازش پیام (متنی یا رسانه‌ای)
+                                            
             message_text = response.message if response.message else None
             file_path = None
             media_type = None
@@ -1526,7 +1526,7 @@ async def do_connection(event, the_user=None):
                 file_path = await response.download_media(file=os.path.join(MEDIA_FOLDER, f"{response.id}"))
                 media_type = response.media.__class__.__name__
 
-            # ساخت پیام برای ذخیره‌سازی
+                                       
             new_message = Message(
                 from_user_id=event.chat.id,
                 to_user_id=the_user.id,
@@ -1584,7 +1584,7 @@ async def get_new_messages(event):
         sender_user = UserRepository().get_user_with_id(message_orm.from_user_id)
         try:
             if message_orm.media_path:
-                # ارسال فایل به کاربر
+                                     
                 message_from_bot = await event.respond(
                     file=message_orm.media_path,
                     buttons=[
@@ -1615,7 +1615,7 @@ async def get_new_messages(event):
             message_orm.status = Message.STATUS.SEEN
             MessageRepository().commit()
 
-            # اطلاع به فرستنده پیام
+                                   
             sender_entity = await client.get_entity(
                 telethon.tl.types.InputPeerUser(user_id=sender_user.id, access_hash=int(sender_user.access_hash))
             )
@@ -1647,13 +1647,13 @@ async def handel_callback(event):
             media_path = None
             media_type = None
 
-            # اگر رسانه‌ای هست، ذخیره کن
+                                        
             if response.media:
                 file_path = await response.download_media(file=MEDIA_FOLDER)
                 media_path = file_path
-                media_type = response.media.__class__.__name__  # مثلاً MessageMediaDocument یا MessageMediaPhoto
+                media_type = response.media.__class__.__name__                                                   
 
-            # ذخیره در دیتابیس
+                              
             new_message = Message(
                 from_user_id=sender_message_orm.to_user_id,
                 to_user_id=sender_message_orm.from_user_id,
@@ -1665,7 +1665,7 @@ async def handel_callback(event):
             MessageRepository().insert(new_message)
 
             try:
-                # فقط اعلان بفرست
+                                 
                 the_user = UserRepository().get_user_with_id(new_message.to_user_id)
                 target_entity = await client.get_entity(
                     telethon.tl.types.InputPeerUser(user_id=the_user.id, access_hash=int(the_user.access_hash))
@@ -1694,7 +1694,7 @@ async def handel_callback(event):
 async def handle_profile_photo(event):
     user_id = event.sender_id
     
-    # دانلود عکس پروفایل و ذخیره مسیرش در دیکشنری وضعیت
+                                                       
     file_path = await event.download_media(file=f"media/profile_{user_id}.jpg")
     user_profile_state[user_id]['photo_path'] = file_path
     user_profile_state[user_id]['step'] = 'awaiting_name'
@@ -1719,7 +1719,7 @@ async def handle_profile_building(event):
 
     step = user_profile_state[user_id].get("step")
 
-    # مرحله دریافت نام
+                      
     if step == 'awaiting_name':
 
         if not event.raw_text or event.media:
@@ -1731,7 +1731,7 @@ async def handle_profile_building(event):
             await event.respond("❗️ نام وارد شده نامعتبر است. لطفاً نام کامل خود را وارد کنید.")
             return
 
-        # ذخیره نام و رفتن به مرحله بعد
+                                       
         user_profile_state[user_id]['name'] = name
         user_profile_state[user_id]['step'] = 'awaiting_gender'
 
@@ -1757,7 +1757,7 @@ async def handle_gender_selection(event):
     user_profile_state[user_id]['gender'] = gender
     user_profile_state[user_id]['step'] = 'awaiting_province'
 
-    # ذخیره در دیتابیس
+                      
     session = session_factory()
     user = session.query(User).filter_by(id=user_id).first()
     if not user:
@@ -1827,7 +1827,7 @@ async def handle_profile_inputs(event):
 
     step = user_profile_state[user_id].get("step")
 
-    # انتخاب استان
+                  
     if step == "awaiting_province":
         if text in IRAN_PROVINCES:
             user_cache[user_id] = {"province": text}
@@ -1839,7 +1839,7 @@ async def handle_profile_inputs(event):
             )
             return
 
-    # انتخاب شهر
+                
     elif user_profile_state[user_id].get("step") == "awaiting_city":
         province = user_cache[user_id]["province"]
         if text in IRAN_PROVINCES.get(province, []):
@@ -1852,7 +1852,7 @@ async def handle_profile_inputs(event):
             )
             return
 
-    # انتخاب سن
+               
     elif user_profile_state[user_id].get("step") == "awaiting_age":
         if text.isdigit() and 16 <= int(text) <= 99:
             user_cache[user_id]["age"] = int(text)
@@ -1863,7 +1863,7 @@ async def handle_profile_inputs(event):
             return
         
 
-    # وارد کردن بیو
+                   
     elif user_profile_state[user_id].get("step") == "awaiting_bio":
         bio = text
         if len(bio) < 5:
@@ -1890,7 +1890,7 @@ async def handle_profile_inputs(event):
         await reset_btns(event, "✅ پروفایل شما با موفقیت ساخته شد!\nبرای دیدن پروفایل خود روی «پروفایل من» کلیک کنید.")
 
 
-#کلاینت هندلر لایک 
+                   
 
 
 @client.on(events.CallbackQuery(pattern=r'like_(\d+)'))
@@ -1923,9 +1923,9 @@ async def handle_like(event):
 
     await event.answer("✅ لایک ثبت شد!", alert=True)
 
-#**********************************************************************************************************
-#**********************************************************************************************************
-#**********************************************************************************************************
+                                                                                                           
+                                                                                                           
+                                                                                                           
 
 MAIN_MENU_BUTTONS = [
     [Button.text("🔗 به یک ناشناس وصلم کن", resize=True)],  
@@ -1935,7 +1935,7 @@ MAIN_MENU_BUTTONS = [
     [Button.text("📢 لینک معرفی ربات", resize=True)],
 ]
 
-#کلاینت "🔗 به یک ناشناس وصلم کن"
+                                
 @client.on(events.NewMessage(pattern="🔗 به یک ناشناس وصلم کن"))
 async def handle_connect_menu(event):
     buttons = [
@@ -1948,7 +1948,7 @@ async def handle_connect_menu(event):
     await event.respond("🔎 لطفاً نوع جستجو را انتخاب کنید:", buttons=buttons)
 
 
-# کلاینت جستجوی فیلتر شده 
+                          
 @client.on(events.CallbackQuery(pattern="filtered_search"))
 async def handle_filtered_search_menu(event):
     buttons = [
@@ -1959,27 +1959,27 @@ async def handle_filtered_search_menu(event):
     await event.edit("📌 لطفاً یکی از گزینه‌های جستجو را انتخاب کنید:", buttons=buttons)
 
 
-# بازگشت به منوی اصلی
+                     
 @client.on(events.CallbackQuery(pattern="back_to_main"))
 async def handle_back_to_main_menu(event):
     await event.edit("🏠 به منوی اصلی برگشتید.", buttons=MAIN_MENU_BUTTONS)
 
-# هدایت به جستجو براساس سن
+                          
 @client.on(events.CallbackQuery(pattern="search_by_age"))
 async def handle_go_to_age_search(event):
     await event.delete()  
-    await handle_search_by_age(event)  # فراخوانی تابع اصلی جستجوی سنی
+    await handle_search_by_age(event)                                 
 
-# هدایت به جستجو براساس شهر
+                           
 @client.on(events.CallbackQuery(pattern="search_by_city"))
 async def handle_go_to_city_search(event):
     await event.delete()
-    await handle_search_by_city(event)  # فراخوانی تابع اصلی جستجوی شهری
+    await handle_search_by_city(event)                                  
 
 
-#**********************************************************************************************************
-#**********************************************************************************************************
-#**********************************************************************************************************
+                                                                                                           
+                                                                                                           
+                                                                                                           
     
 waiting_users = []
 active_chats = {}
@@ -1995,7 +1995,7 @@ MAIN_MENU_BUTTONS = [
     [Button.text("📢 لینک معرفی ربات", resize=True)],
 ]
 
-# دکمه‌های پایان چت و مشاهده پروفایل کنار هم
+                                            
 CHAT_ACTIONS_BUTTONS = [
     [
         Button.text("❌ پایان چت", resize=True),
@@ -2008,7 +2008,7 @@ CONFIRM_END_CHAT = [
     [Button.inline("🔙 نه، برگرد به چت", data="cancel_end_chat")]
 ]
 
-#کد کلاینت جستجوی شانسی 
+                        
 
 @client.on(events.CallbackQuery(pattern="random_search"))
 async def handle_random_search(event):
@@ -2088,7 +2088,7 @@ async def cancel_end_chat(event):
     await event.edit("✅ به چت برگشتید.", buttons=CHAT_ACTIONS_BUTTONS)
 
 
-# هندل پیام دکمه مشاهده پروفایل
+                               
 @client.on(events.NewMessage(pattern="مشاهده پروفایل👤"))
 async def show_partner_profile(event):
     sender_id = event.sender_id
@@ -2128,7 +2128,7 @@ async def show_partner_profile(event):
 ╏🔎 <b>وضعیت:</b> {online_status}
 """.strip()
 
-    # 🎯 دکمه‌ها
+               
     buttons = []
     already_liked = user_repository.has_liked(sender_id, partner_id)
     buttons.append([
@@ -2193,11 +2193,11 @@ async def handle_chat_messages(event):
 
 
 
-#++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-#++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-#++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
+                                                                                                         
+                                                                                                         
+                                                                                                           
         
-# کد کلاینت جستجو پسر و دختر 
+                             
 
 waiting_users_by_target = {
     "دختر": [],
@@ -2288,11 +2288,11 @@ async def cancel_if_no_match_target(user_id, target_gender):
 
 
 
-###############################################00000000000000000000000000000000000000000000000000000000000
-###############################################00000000000000000000000000000000000000000000000000000000000
-###############################################00000000000000000000000000000000000000000000000000000000000
+                                                                                                          
+                                                                                                          
+                                                                                                          
 
-# کد کلاینت جستجو بر اساس سن
+                            
 
 
 user_states = {}  
@@ -2451,11 +2451,11 @@ async def handle_age_pagination(event):
 
 
 
-###############################################00000000000000000000000000000000000000000000000000000000000
-###############################################00000000000000000000000000000000000000000000000000000000000
-###############################################00000000000000000000000000000000000000000000000000000000000
+                                                                                                          
+                                                                                                          
+                                                                                                          
 
-# ....کد بقیه کلاینت ها لایک و
+                              
 
 @client.on(events.NewMessage(pattern=COMMANDS.LINK))
 async def do_link(event):
@@ -2501,11 +2501,11 @@ async def capture_all_actions_for_debugging(event):
     info_log.log(level=TELEGRAM_LOG_LEVEL, msg=f'{event.chat.first_name.encode("ascii", errors="replace").decode()} sent-> {action}')
 
 
-###############################################00000000000000000000000000000000000000000000000000000000000
-###############################################00000000000000000000000000000000000000000000000000000000000
-###############################################00000000000000000000000000000000000000000000000000000000000
+                                                                                                          
+                                                                                                          
+                                                                                                          
 
-# کد کلاینت جستجو بر اساس شهر     
+                                  
 user_states = {}
 
 def chunk_buttons(items, n=3):
@@ -2668,11 +2668,11 @@ def get_users_by_city(session, province, city, gender=None, page=0, limit=5):
 
     return query.order_by(User.last_online.desc()).offset(offset).limit(limit).all()
 
-###############################################00000000000000000000000000000000000000000000000000000000000
-###############################################00000000000000000000000000000000000000000000000000000000000
-###############################################00000000000000000000000000000000000000000000000000000000000    
+                                                                                                          
+                                                                                                          
+                                                                                                              
 
-#کد کلاینت لینک معرفی ربات 
+                           
 
 @client.on(events.NewMessage(pattern="📢 لینک معرفی ربات"))
 async def send_invite_link(event):
@@ -2694,13 +2694,13 @@ async def send_invite_link(event):
     photo_path = r"C:\Users\Persian Rayaneh\telegram-anonymous-bot\photo_2025-07-09_22-38-50.jpg"
     await event.reply(file=photo_path, message=text)
 
-######################################################################################################
-#کد برای پسام دادن ب پشتیبان و جواب دادن پشتیبان ب کاربر 
+                                                                                                      
+                                                         
 
 support_sessions = {}       
 admin_reply_sessions = {}   
 
-SUPPORT_ADMIN_ID = 7714158942  # آی دی عددی پشتیبان این آی دی فرضیه
+SUPPORT_ADMIN_ID = 7714158942                                      
 
 
 @client.on(events.NewMessage(pattern="🗣 پشتیبان تلگرام"))

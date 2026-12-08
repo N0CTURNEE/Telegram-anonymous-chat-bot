@@ -158,7 +158,7 @@ class UserRepository(BaseRepository):
             if liker_id == liked_id:
                 return False, "You cannot like yourself."
 
-            # آیا قبلاً لایک کرده؟
+                                  
             existing_like = self.session.query(Like).filter_by(
                 liker_id=liker_id,
                 liked_id=liked_id
@@ -169,7 +169,7 @@ class UserRepository(BaseRepository):
             new_like = Like(liker_id=liker_id, liked_id=liked_id)
             self.session.add(new_like)
 
-            # افزایش شمارش لایک در جدول users
+                                             
             user = self.session.query(User).filter_by(id=liked_id).first()
             if user:
                 user.likes_count = (user.likes_count or 0) + 1

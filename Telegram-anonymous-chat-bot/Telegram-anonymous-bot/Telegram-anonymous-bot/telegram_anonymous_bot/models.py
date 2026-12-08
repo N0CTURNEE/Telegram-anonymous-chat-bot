@@ -8,7 +8,7 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.orm import relationship
 from .config import engine
 
-# Base و Session تعریف
+                      
 Base = declarative_base()
 _SessionFactory = sessionmaker(bind=engine)
 
@@ -19,7 +19,7 @@ def session_factory():
     return _SessionFactory()
 
 
-# اجرای اولیه ساخت جداول
+                        
 session_factory()
 
 class User(Base):
@@ -39,10 +39,10 @@ class User(Base):
     in_chat = Column(Boolean, default=False)
 
     
-    last_seen = Column(DateTime, nullable=True)  # ✅ جدید
+    last_seen = Column(DateTime, nullable=True)          
     last_online = Column(DateTime, default=datetime.utcnow)
 
-    # فیلدهای جدید برای پروفایل
+                               
     profile_photo = Column(String(255), nullable=True)
     gender = Column(String(10), nullable=True)
     province = Column(String(100), nullable=True)
@@ -88,7 +88,7 @@ class Message(Base):
     msg_from_bot_id = Column(BIGINT, nullable=True)
     message = Column(Text, nullable=True)
 
-    # 🔹 فیلدهای جدید برای فایل
+                              
     media_path = Column(String(255), nullable=True)
     media_type = Column(String(50), nullable=True)
 
@@ -132,8 +132,8 @@ class Like(Base):
     __tablename__ = "likes"
 
     id = Column(Integer, primary_key=True)
-    liker_id = Column(Integer, ForeignKey('users.id'))      # کسی که لایک کرده
-    liked_id = Column(Integer, ForeignKey('users.id'))      # کسی که لایک شده
+    liker_id = Column(Integer, ForeignKey('users.id'))                        
+    liked_id = Column(Integer, ForeignKey('users.id'))                       
     created_at = Column(DateTime, default=datetime.utcnow)
 
     __table_args__ = (
@@ -147,7 +147,7 @@ class ChatRequest(Base):
     id = Column(Integer, primary_key=True)
     from_user_id = Column(Integer, ForeignKey("users.id"))
     to_user_id = Column(Integer, ForeignKey("users.id"))
-    accepted = Column(Boolean, default=None)  # None = منتظر / True = قبول / False = رد
+    accepted = Column(Boolean, default=None)                                           
     created_at = Column(DateTime, default=datetime.utcnow)
 
 
@@ -164,7 +164,7 @@ class ActiveChat(Base):
     )
 
     def __init__(self, user1_id, user2_id):
-        # تضمین اینکه همیشه user1_id کوچکتره
+                                            
         if user1_id <= user2_id:
             self.user1_id = user1_id
             self.user2_id = user2_id
@@ -183,7 +183,7 @@ class DirectMessage(Base):
     sender_id = Column(BigInteger, nullable=False)
     receiver_id = Column(BigInteger, nullable=False)
     message_text = Column(Text, nullable=True)
-    media_file = Column(String, nullable=True)  # ← مطمئن شو این هست
+    media_file = Column(String, nullable=True)                      
     media_type = Column(String(50), nullable=True)
     timestamp = Column(DateTime, default=datetime.utcnow)
     is_read = Column(Boolean, default=False)
